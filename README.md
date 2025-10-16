@@ -8,7 +8,6 @@
 - использование **дженериков**
 - обработку исключений
 - работу со строками, массивами и вводом/выводом.
-
 ---
 
 ## Функционал
@@ -42,8 +41,8 @@ weight 5 kilogram pound
 
 ## Требования к архитектуре
 
-- ✅ Создать **базовый абстрактный класс** или интерфейс `BaseConverter<T>` с дженериком для типа единиц.
-- ✅ Для каждой категории (длина, температура, масса) создать отдельный класс‑конвертер, наследующий `BaseConverter<T>`.
+- ✅ Создать **базовый абстрактный класс** или интерфейс `converters.BaseConverter<T>` с дженериком для типа единиц.
+- ✅ Для каждой категории (длина, температура, масса) создать отдельный класс‑конвертер, наследующий `converters.BaseConverter<T>`.
 - ✅ Все возможные единицы измерения должны быть реализованы как **enum**.
 - ✅ Обработка ошибок должна быть через кастомные исключения (например, `ConversionException`).
 - ✅ Хранение данных — только массивы. **Коллекции (`List`, `Map` и т.д.) запрещены**.
@@ -79,11 +78,11 @@ abc 10 x y
 
 - Каждая категория конвертеров может иметь свой класс:
 ````
-LengthConverter extends BaseConverter<LengthUnit>
+converters.LengthConverter extends converters.BaseConverter<pozhenskij.enums.LengthUnit>
 
-TemperatureConverter extends BaseConverter<TemperatureUnit>
+TemperatureConverter extends converters.BaseConverter<TemperatureUnit>
 
-WeightConverter extends BaseConverter<WeightUnit>
+WeightConverter extends converters.BaseConverter<WeightUnit>
 ````
 - В `Main` организовать выбор конвертера на основе категории.
 
